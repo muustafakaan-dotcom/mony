@@ -1,0 +1,1058 @@
+/* ========================================
+   RESET & BASE
+   ======================================== */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg-dark: #1a1a2e;
+    --bg-mid: #16213e;
+    --bg-light: #0f3460;
+    --accent: #e94560;
+    --accent-glow: #ff6b81;
+    --gold: #f5c542;
+    --gold-dark: #d4a017;
+    --green: #2ecc71;
+    --green-dark: #1a9c54;
+    --red: #e74c3c;
+    --red-dark: #c0392b;
+    --counter-wood: #8b6914;
+    --counter-wood-light: #a67c00;
+    --counter-wood-dark: #5c4a0e;
+    --receipt-bg: #f5f0e1;
+    --receipt-text: #2c2c2c;
+    --text-light: #ecf0f1;
+    --text-dim: #7f8c8d;
+    --pixel-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+
+    /* Bill colors */
+    --bill-100: #4a7c59;
+    --bill-50: #5a8a69;
+    --bill-20: #3d7a4f;
+    --bill-10: #2d6a3f;
+    --bill-5: #4d8a59;
+    --bill-1: #5d9a69;
+
+    /* Coin colors */
+    --coin-25: #c0c0c0;
+    --coin-10: #c0c0c0;
+    --coin-5: #b8860b;
+    --coin-1: #cd7f32;
+}
+
+html {
+    font-size: 16px;
+    image-rendering: pixelated;
+}
+
+body {
+    font-family: 'Press Start 2P', monospace;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   GAME CONTAINER
+   ======================================== */
+#game-container {
+    width: 100%;
+    max-width: 900px;
+    height: 100vh;
+    max-height: 750px;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg-dark);
+    border: 4px solid var(--bg-light);
+    box-shadow: 0 0 40px rgba(233, 69, 96, 0.15), inset 0 0 80px rgba(0,0,0,0.3);
+}
+
+/* ========================================
+   PIXEL BUTTON
+   ======================================== */
+.pixel-btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    padding: 12px 28px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    transition: all 0.1s;
+    box-shadow:
+        0 4px 0 var(--red-dark),
+        0 6px 8px rgba(0,0,0,0.3);
+    clip-path: polygon(
+        0 4px, 4px 4px, 4px 0,
+        calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+        calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+        0 calc(100% - 4px)
+    );
+}
+
+.pixel-btn:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 6px 0 var(--red-dark),
+        0 8px 12px rgba(0,0,0,0.4);
+    background: var(--accent-glow);
+}
+
+.pixel-btn:active {
+    transform: translateY(2px);
+    box-shadow:
+        0 2px 0 var(--red-dark),
+        0 3px 4px rgba(0,0,0,0.3);
+}
+
+.small-btn {
+    font-size: 0.5rem;
+    padding: 8px 14px;
+}
+
+.danger-btn {
+    background: var(--red);
+    box-shadow: 0 4px 0 #8b0000, 0 6px 8px rgba(0,0,0,0.3);
+}
+
+.danger-btn:hover {
+    background: #ff5252;
+}
+
+.give-btn {
+    background: var(--green);
+    box-shadow: 0 4px 0 var(--green-dark), 0 6px 8px rgba(0,0,0,0.3);
+    font-size: 0.75rem;
+    padding: 14px 32px;
+}
+
+.give-btn:hover {
+    background: #4cd964;
+    box-shadow: 0 6px 0 var(--green-dark), 0 8px 12px rgba(0,0,0,0.4);
+}
+
+/* ========================================
+   START SCREEN
+   ======================================== */
+#start-screen {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(233,69,96,0.15) 0%, transparent 70%),
+        linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-mid) 100%);
+    padding: 20px;
+}
+
+.title-logo {
+    text-align: center;
+    animation: titleFloat 3s ease-in-out infinite;
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.coin-icon {
+    font-size: 3rem;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(245, 197, 66, 0.6);
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.coin-spin {
+    animation: coinSpin 2s ease-in-out infinite;
+}
+
+@keyframes coinSpin {
+    0%, 100% { transform: scaleX(1); }
+    50% { transform: scaleX(-1); }
+}
+
+.title-logo h1 {
+    font-size: 1.4rem;
+    color: var(--gold);
+    text-shadow:
+        0 0 10px rgba(245, 197, 66, 0.5),
+        3px 3px 0 var(--gold-dark);
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 0.6rem;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+}
+
+.start-instructions {
+    text-align: center;
+    line-height: 2.2;
+    font-size: 0.55rem;
+    color: var(--text-dim);
+    max-width: 400px;
+}
+
+.warning-text {
+    color: var(--accent);
+    margin-top: 8px;
+    animation: warningPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ========================================
+   TOP BAR
+   ======================================== */
+#top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: linear-gradient(180deg, var(--bg-mid), var(--bg-dark));
+    border-bottom: 3px solid var(--bg-light);
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+
+#top-bar .label {
+    font-size: 0.4rem;
+    color: var(--text-dim);
+    display: block;
+    margin-bottom: 2px;
+}
+
+#score-display, #customer-count, #timer-display {
+    text-align: center;
+}
+
+#score-value {
+    font-size: 0.85rem;
+    color: var(--gold);
+    text-shadow: var(--pixel-shadow);
+}
+
+#customer-value {
+    font-size: 0.7rem;
+    color: var(--text-light);
+}
+
+#timer-value {
+    font-size: 0.85rem;
+    color: var(--accent);
+    text-shadow: var(--pixel-shadow);
+}
+
+#timer-value.timer-warning {
+    color: var(--red);
+    animation: timerBlink 0.5s ease-in-out infinite;
+}
+
+@keyframes timerBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* Bankruptcy Bar */
+#bankruptcy-container {
+    flex: 1;
+    max-width: 200px;
+    text-align: center;
+}
+
+#bankruptcy-bar-outer {
+    width: 100%;
+    height: 14px;
+    background: #1a1a1a;
+    border: 2px solid #333;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+#bankruptcy-bar-inner {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--red));
+    transition: width 0.5s ease;
+    position: relative;
+    box-shadow: 0 0 8px rgba(233, 69, 96, 0.5);
+}
+
+#bankruptcy-bar-inner::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.2), transparent);
+}
+
+#bankruptcy-pct {
+    font-size: 0.4rem;
+    color: var(--accent);
+}
+
+/* ========================================
+   COUNTER AREA (TOP-DOWN VIEW)
+   ======================================== */
+#counter-area {
+    display: flex;
+    flex-direction: column;
+    height: 320px;
+    position: relative;
+}
+
+/* Customer Side */
+#customer-side {
+    flex: 1;
+    background:
+        repeating-linear-gradient(
+            90deg,
+            #2a2a3e 0px, #2a2a3e 30px,
+            #252538 30px, #252538 60px
+        );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-bottom: 3px solid #444;
+}
+
+#customer-label {
+    font-size: 0.45rem;
+    color: var(--text-dim);
+    position: absolute;
+    top: 6px;
+    left: 12px;
+    letter-spacing: 2px;
+}
+
+#customer-hand {
+    width: 160px;
+    height: 70px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#customer-money-pile {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 4px;
+}
+
+.customer-bill {
+    width: 48px;
+    height: 22px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.35rem;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+    animation: slideDown 0.4s ease-out;
+    position: relative;
+    overflow: hidden;
+}
+
+.customer-bill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent);
+}
+
+.customer-bill::after {
+    content: '';
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1px;
+}
+
+.customer-coin {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.28rem;
+    color: #333;
+    font-weight: bold;
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.4), inset 0 -2px 0 rgba(0,0,0,0.2);
+    animation: slideDown 0.4s ease-out;
+    position: relative;
+}
+
+.customer-coin::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border: 1.5px solid rgba(0,0,0,0.15);
+    border-radius: 50%;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-40px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Counter Surface */
+#counter-surface {
+    height: 160px;
+    background:
+        linear-gradient(180deg,
+            var(--counter-wood-dark) 0%,
+            var(--counter-wood) 10%,
+            var(--counter-wood-light) 50%,
+            var(--counter-wood) 90%,
+            var(--counter-wood-dark) 100%
+        );
+    border-top: 4px solid var(--counter-wood-dark);
+    border-bottom: 4px solid var(--counter-wood-dark);
+    display: flex;
+    align-items: stretch;
+    padding: 8px;
+    gap: 10px;
+    position: relative;
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.3);
+}
+
+/* Wood grain effect */
+#counter-surface::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            rgba(0,0,0,0.03) 2px,
+            transparent 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            rgba(0,0,0,0.02) 40px,
+            transparent 80px
+        );
+    pointer-events: none;
+}
+
+/* Receipt */
+#receipt {
+    width: 140px;
+    background: var(--receipt-bg);
+    color: var(--receipt-text);
+    padding: 8px;
+    font-size: 0.4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    box-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+    border: 1px solid #d4c9a8;
+}
+
+.receipt-header {
+    text-align: center;
+    font-size: 0.55rem;
+    color: var(--receipt-text);
+    padding-bottom: 4px;
+    letter-spacing: 3px;
+}
+
+.receipt-line {
+    border-bottom: 2px solid #ccc;
+    margin: 2px 0;
+}
+
+.receipt-line.dashed {
+    border-bottom-style: dashed;
+}
+
+#receipt-total, #receipt-paid, #receipt-change {
+    text-align: right;
+    font-size: 0.5rem;
+    font-weight: bold;
+}
+
+#receipt-total-label, #receipt-paid-label, #receipt-change-label {
+    color: #666;
+}
+
+#receipt-change {
+    color: var(--accent);
+    font-size: 0.55rem;
+}
+
+/* Change Area */
+#change-area {
+    flex: 1;
+    background: rgba(0,0,0,0.15);
+    border: 2px dashed rgba(255,255,255,0.15);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+    padding: 4px;
+    min-height: 0;
+}
+
+#change-area-label {
+    font-size: 0.35rem;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    flex-shrink: 0;
+}
+
+#given-money-pile {
+    display: flex;
+    gap: 3px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    overflow-y: auto;
+    width: 100%;
+    padding: 2px;
+}
+
+#given-total {
+    font-size: 0.6rem;
+    color: var(--gold);
+    text-shadow: var(--pixel-shadow);
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.given-bill {
+    width: 42px;
+    height: 20px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.3rem;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.4);
+    animation: popIn 0.2s ease-out;
+    cursor: pointer;
+    transition: transform 0.1s;
+    position: relative;
+    overflow: hidden;
+}
+
+.given-bill:hover {
+    transform: scale(1.1);
+}
+
+.given-bill::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.15), transparent);
+}
+
+.given-coin {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.25rem;
+    color: #333;
+    font-weight: bold;
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.4), inset 0 -2px 0 rgba(0,0,0,0.2);
+    animation: popIn 0.2s ease-out;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.given-coin:hover {
+    transform: scale(1.15);
+}
+
+@keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* Cashier Side */
+#cashier-side {
+    height: 20px;
+    background: linear-gradient(180deg, #333, var(--bg-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#cashier-label {
+    font-size: 0.4rem;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+}
+
+/* ========================================
+   CASH DRAWER
+   ======================================== */
+#cash-drawer {
+    background: linear-gradient(180deg, #2a2a2a, #1a1a1a);
+    border-top: 3px solid #444;
+    padding: 8px 12px;
+    position: relative;
+}
+
+#drawer-label {
+    font-size: 0.35rem;
+    color: var(--text-dim);
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: 2px;
+}
+
+#bills-section {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+#coins-section {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.money-slot {
+    cursor: pointer;
+    transition: all 0.1s;
+    position: relative;
+}
+
+.money-slot:hover {
+    transform: translateY(-4px);
+    z-index: 10;
+}
+
+.money-slot:active {
+    transform: translateY(0);
+}
+
+/* Bill Visuals */
+.money-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.money-visual.bill-100,
+.money-visual.bill-50,
+.money-visual.bill-20,
+.money-visual.bill-10,
+.money-visual.bill-5,
+.money-visual.bill-1 {
+    width: 72px;
+    height: 34px;
+    border-radius: 3px;
+    box-shadow:
+        2px 2px 0 rgba(0,0,0,0.4),
+        inset 0 0 8px rgba(0,0,0,0.2);
+}
+
+.money-visual.bill-100::before,
+.money-visual.bill-50::before,
+.money-visual.bill-20::before,
+.money-visual.bill-10::before,
+.money-visual.bill-5::before,
+.money-visual.bill-1::before {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    right: 3px;
+    bottom: 3px;
+    border: 1.5px solid rgba(255,255,255,0.12);
+    border-radius: 2px;
+}
+
+.money-visual.bill-100::after,
+.money-visual.bill-50::after,
+.money-visual.bill-20::after,
+.money-visual.bill-10::after,
+.money-visual.bill-5::after,
+.money-visual.bill-1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent);
+}
+
+.bill-100 { background: linear-gradient(135deg, #2d6a3f, #4a7c59); }
+.bill-50 { background: linear-gradient(135deg, #c2583e, #d4735e); }
+.bill-20 { background: linear-gradient(135deg, #3a7553, #5a9573); }
+.bill-10 { background: linear-gradient(135deg, #c4923a, #d4a54e); }
+.bill-5 { background: linear-gradient(135deg, #6a4c93, #8a6cb3); }
+.bill-1 { background: linear-gradient(135deg, #3d6b4f, #5d8b6f); }
+
+.money-amount {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.5rem;
+    color: white;
+    text-shadow: 1px 1px 0 rgba(0,0,0,0.5);
+    z-index: 1;
+    position: relative;
+}
+
+/* Coin Visuals */
+.money-visual.coin-25,
+.money-visual.coin-10,
+.money-visual.coin-5,
+.money-visual.coin-1 {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow:
+        2px 2px 0 rgba(0,0,0,0.4),
+        inset 0 -3px 0 rgba(0,0,0,0.2),
+        inset 0 3px 0 rgba(255,255,255,0.1);
+}
+
+.money-visual.coin-25::after,
+.money-visual.coin-10::after,
+.money-visual.coin-5::after,
+.money-visual.coin-1::after {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    border: 2px solid rgba(0,0,0,0.15);
+    border-radius: 50%;
+}
+
+.coin-25 { background: radial-gradient(circle at 35% 35%, #e8e8e8, var(--coin-25)); }
+.coin-10 { background: radial-gradient(circle at 35% 35%, #e0e0e0, #a0a0a0); }
+.coin-5 { background: radial-gradient(circle at 35% 35%, #e8c860, var(--coin-5)); }
+.coin-1 { background: radial-gradient(circle at 35% 35%, #e8a862, var(--coin-1)); }
+
+.coin-25 .money-amount,
+.coin-10 .money-amount,
+.coin-5 .money-amount,
+.coin-1 .money-amount {
+    font-size: 0.35rem;
+    color: #333;
+    text-shadow: none;
+}
+
+/* Slot count badge */
+.money-slot .slot-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--accent);
+    color: white;
+    font-size: 0.3rem;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.3);
+}
+
+/* ========================================
+   ACTION BAR
+   ======================================== */
+#action-bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--bg-dark);
+    border-top: 2px solid #333;
+}
+
+/* ========================================
+   GAME OVER SCREEN
+   ======================================== */
+#gameover-screen {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.gameover-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.gameover-title {
+    font-size: 1.5rem;
+    color: var(--red);
+    text-shadow:
+        0 0 20px rgba(231, 76, 60, 0.5),
+        3px 3px 0 #8b0000;
+    animation: gameoverShake 0.5s ease-in-out;
+}
+
+@keyframes gameoverShake {
+    0%, 100% { transform: translateX(0); }
+    10% { transform: translateX(-8px) rotate(-2deg); }
+    30% { transform: translateX(8px) rotate(2deg); }
+    50% { transform: translateX(-6px) rotate(-1deg); }
+    70% { transform: translateX(6px) rotate(1deg); }
+    90% { transform: translateX(-3px); }
+}
+
+.gameover-skull {
+    font-size: 4rem;
+    animation: skullFloat 2s ease-in-out infinite;
+}
+
+@keyframes skullFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-10px) scale(1.05); }
+}
+
+.gameover-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 280px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.55rem;
+    padding: 6px 12px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-row span:last-child {
+    color: var(--gold);
+}
+
+/* ========================================
+   FEEDBACK OVERLAY
+   ======================================== */
+#feedback-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    pointer-events: none;
+}
+
+#feedback-text {
+    font-size: 1.2rem;
+    font-family: 'Press Start 2P', monospace;
+    text-shadow:
+        3px 3px 0 rgba(0,0,0,0.8),
+        0 0 20px currentColor;
+    animation: feedbackPop 1s ease-out forwards;
+    white-space: nowrap;
+}
+
+#feedback-text.correct {
+    color: var(--green);
+}
+
+#feedback-text.wrong {
+    color: var(--red);
+}
+
+#feedback-text.perfect {
+    color: var(--gold);
+}
+
+@keyframes feedbackPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    20% { transform: scale(1.2); opacity: 1; }
+    40% { transform: scale(1); }
+    80% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-30px); }
+}
+
+/* ========================================
+   COMBO DISPLAY
+   ======================================== */
+.combo-display {
+    position: absolute;
+    top: 60%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    color: var(--gold);
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.8);
+    z-index: 51;
+    pointer-events: none;
+    animation: comboFade 1s ease-out 0.3s forwards;
+    opacity: 0;
+}
+
+@keyframes comboFade {
+    0% { opacity: 0; transform: translateX(-50%) translateY(0); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+/* ========================================
+   SCREEN SHAKE
+   ======================================== */
+.screen-shake {
+    animation: screenShake 0.3s ease-in-out;
+}
+
+@keyframes screenShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+@media (max-width: 600px) {
+    .title-logo h1 {
+        font-size: 1rem;
+    }
+
+    .money-visual.bill-100,
+    .money-visual.bill-50,
+    .money-visual.bill-20,
+    .money-visual.bill-10,
+    .money-visual.bill-5,
+    .money-visual.bill-1 {
+        width: 56px;
+        height: 28px;
+    }
+
+    .money-amount {
+        font-size: 0.4rem;
+    }
+
+    .money-visual.coin-25,
+    .money-visual.coin-10,
+    .money-visual.coin-5,
+    .money-visual.coin-1 {
+        width: 34px;
+        height: 34px;
+    }
+
+    #receipt {
+        width: 110px;
+        font-size: 0.35rem;
+    }
+
+    #counter-area {
+        height: 280px;
+    }
+
+    #counter-surface {
+        height: 140px;
+    }
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+#given-money-pile::-webkit-scrollbar {
+    width: 4px;
+}
+
+#given-money-pile::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#given-money-pile::-webkit-scrollbar-thumb {
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+}

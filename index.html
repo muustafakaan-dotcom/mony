@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Üstü Ver! - Kasiyer Oyunu</title>
+    <meta name="description" content="Hızlı para üstü verme oyunu. Müşterilere doğru para üstünü ver, iflas etme!">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Başlangıç Ekranı -->
+        <div id="start-screen">
+            <div class="title-logo">
+                <div class="coin-icon coin-spin">$</div>
+                <h1>PARA ÜSTÜ VER!</h1>
+                <p class="subtitle">Kasiyer Simülasyonu</p>
+            </div>
+            <div class="start-instructions">
+                <p>Müşteriler sana nakit verecek.</p>
+                <p>Doğru para üstünü geri ver!</p>
+                <p>Yanlış verirsen iflas barı dolar.</p>
+                <p class="warning-text">⚠ İflas barı dolarsa oyun biter! ⚠</p>
+            </div>
+            <button id="start-btn" class="pixel-btn">OYUNA BAŞLA</button>
+        </div>
+
+        <!-- Oyun Ekranı -->
+        <div id="game-screen" class="hidden">
+            <!-- Üst Bar - Skor & İflas -->
+            <div id="top-bar">
+                <div id="score-display">
+                    <span class="label">SKOR</span>
+                    <span id="score-value">0</span>
+                </div>
+                <div id="customer-count">
+                    <span class="label">MÜŞTERİ</span>
+                    <span id="customer-value">0</span>
+                </div>
+                <div id="bankruptcy-container">
+                    <span class="label">İFLAS</span>
+                    <div id="bankruptcy-bar-outer">
+                        <div id="bankruptcy-bar-inner"></div>
+                    </div>
+                    <span id="bankruptcy-pct">0%</span>
+                </div>
+                <div id="timer-display">
+                    <span class="label">SÜRE</span>
+                    <span id="timer-value">15</span>
+                </div>
+            </div>
+
+            <!-- Müşteri Alanı (Tepeden Görünüm) -->
+            <div id="counter-area">
+                <!-- Müşteri Tarafı -->
+                <div id="customer-side">
+                    <div id="customer-label">MÜŞTERİ</div>
+                    <div id="customer-hand">
+                        <div id="customer-money-pile"></div>
+                    </div>
+                </div>
+
+                <!-- Tezgah -->
+                <div id="counter-surface">
+                    <div id="receipt">
+                        <div class="receipt-header">FİŞ</div>
+                        <div class="receipt-line"></div>
+                        <div id="receipt-total-label">Toplam:</div>
+                        <div id="receipt-total">$0.00</div>
+                        <div class="receipt-line"></div>
+                        <div id="receipt-paid-label">Ödenen:</div>
+                        <div id="receipt-paid">$0.00</div>
+                        <div class="receipt-line dashed"></div>
+                        <div id="receipt-change-label">Para Üstü:</div>
+                        <div id="receipt-change">$0.00</div>
+                    </div>
+
+                    <!-- Verilen Para Üstü Alanı -->
+                    <div id="change-area">
+                        <div id="change-area-label">VERİLEN PARA ÜSTÜ</div>
+                        <div id="given-money-pile"></div>
+                        <div id="given-total">$0.00</div>
+                    </div>
+                </div>
+
+                <!-- Kasiyer Tarafı (Bizim) -->
+                <div id="cashier-side">
+                    <div id="cashier-label">KASİYER (SEN)</div>
+                </div>
+            </div>
+
+            <!-- Para Çekmecesi -->
+            <div id="cash-drawer">
+                <div id="drawer-label">PARA ÇEKMECESİ</div>
+                <div id="bills-section">
+                    <div class="money-slot bill" data-value="100">
+                        <div class="money-visual bill-100">
+                            <span class="money-amount">$100</span>
+                        </div>
+                    </div>
+                    <div class="money-slot bill" data-value="50">
+                        <div class="money-visual bill-50">
+                            <span class="money-amount">$50</span>
+                        </div>
+                    </div>
+                    <div class="money-slot bill" data-value="20">
+                        <div class="money-visual bill-20">
+                            <span class="money-amount">$20</span>
+                        </div>
+                    </div>
+                    <div class="money-slot bill" data-value="10">
+                        <div class="money-visual bill-10">
+                            <span class="money-amount">$10</span>
+                        </div>
+                    </div>
+                    <div class="money-slot bill" data-value="5">
+                        <div class="money-visual bill-5">
+                            <span class="money-amount">$5</span>
+                        </div>
+                    </div>
+                    <div class="money-slot bill" data-value="1">
+                        <div class="money-visual bill-1">
+                            <span class="money-amount">$1</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="coins-section">
+                    <div class="money-slot coin" data-value="0.25">
+                        <div class="money-visual coin-25">
+                            <span class="money-amount">25¢</span>
+                        </div>
+                    </div>
+                    <div class="money-slot coin" data-value="0.10">
+                        <div class="money-visual coin-10">
+                            <span class="money-amount">10¢</span>
+                        </div>
+                    </div>
+                    <div class="money-slot coin" data-value="0.05">
+                        <div class="money-visual coin-5">
+                            <span class="money-amount">5¢</span>
+                        </div>
+                    </div>
+                    <div class="money-slot coin" data-value="0.01">
+                        <div class="money-visual coin-1">
+                            <span class="money-amount">1¢</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aksiyon Butonları -->
+            <div id="action-bar">
+                <button id="undo-btn" class="pixel-btn small-btn">↩ GERİ AL</button>
+                <button id="clear-btn" class="pixel-btn small-btn danger-btn">✕ TEMİZLE</button>
+                <button id="give-btn" class="pixel-btn give-btn">✓ PARA ÜSTÜNÜ VER</button>
+            </div>
+        </div>
+
+        <!-- Oyun Sonu Ekranı -->
+        <div id="gameover-screen" class="hidden">
+            <div class="gameover-content">
+                <h1 class="gameover-title">İFLAS ETTİN!</h1>
+                <div class="gameover-skull">💸</div>
+                <div class="gameover-stats">
+                    <div class="stat-row">
+                        <span>Toplam Skor:</span>
+                        <span id="final-score">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Müşteri Sayısı:</span>
+                        <span id="final-customers">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>En Yüksek Kombo:</span>
+                        <span id="final-combo">0</span>
+                    </div>
+                </div>
+                <button id="restart-btn" class="pixel-btn">TEKRAR OYNA</button>
+            </div>
+        </div>
+
+        <!-- Feedback Overlay -->
+        <div id="feedback-overlay" class="hidden">
+            <div id="feedback-text"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
